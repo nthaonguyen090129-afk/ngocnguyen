@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRALIS — Biên Niên Sử Vũ Trụ | Tạp Chí Vật Lý Thiên Văn</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Serif sang trọng) & Plus Jakarta Sans (Sans-serif hiện đại) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cosmic: {
+                            950: '#05070e',
+                            900: '#090d1a',
+                            800: '#10172a',
+                        },
+                        champagne: {
+                            300: '#f3dfb4',
+                            400: '#e2c07d',
+                            500: '#cfa352',
+                        },
+                        nebula: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #05070e;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e2c07d;
+        }
+
+        /* Hiệu ứng kính mờ cao cấp (Luxury Glassmorphism) */
+        .editorial-card {
+            background: linear-gradient(145deg, rgba(16, 23, 42, 0.65) 0%, rgba(9, 13, 26, 0.78) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 192, 125, 0.14);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .editorial-card:hover {
+            border-color: rgba(226, 192, 125, 0.48);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.8), 0 0 28px rgba(226, 192, 125, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .glass-header {
+            background: rgba(5, 7, 14, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(226, 192, 125, 0.12);
+        }
+
+        /* Ánh sáng tinh vân vàng kim & xanh thiên thanh */
+        .ambient-gold {
+            position: fixed;
+            top: -15%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(226, 192, 125, 0.08) 0%, rgba(5, 7, 14, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ambient-nebula {
+            position: fixed;
+            bottom: -15%;
+            left: -10%;
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(5, 7, 14, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Chữ ánh vàng Champagne */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3dfb4 0%, #e2c07d 50%, #cfa352 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Đường kẻ phân cách kiểu tạp chí */
+        .hairline-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(226, 192, 125, 0.35), transparent);
+        }
+
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-champagne-400 selection:text-cosmic-950">
+
+    <!-- Nền sao chuyển động & Ánh sáng tinh vân -->
+    <canvas id="starfield"></canvas>
+    <div class="ambient-gold"></div>
+    <div class="ambient-nebula"></div>
+
+    <!-- Thanh Điều Hướng Sang Trọng -->
+    <header class="glass-header fixed top-0 left-0 right-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Thương hiệu ASTRALIS -->
+                <a href="#trang-chu" class="flex items-center gap-3.5 group">
+                    <div class="w-10 h-10 rounded-full border border-champagne-400/50 bg-cosmic-900 flex items-center justify-center relative shadow-lg shadow-champagne-400/10 group-hover:border-champagne-300 transition-all">
+                        <i class="fa-solid fa-compass text-champagne-400 text-lg group-hover:rotate-45 transition-transform duration-500"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-serif font-bold text-2xl tracking-[0.18em] text-white leading-none">ASTRALIS</span>
+                            <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-champagne-400"></span>
+                        </div>
+                        <span class="text-[10px] tracking-[0.26em] text-champagne-400/90 uppercase font-medium block mt-1">Biên Niên Sử Vũ Trụ</span>
+                    </div>
+                </a>
+
+                <!-- Menu Điều Hướng Desktop -->
+                <nav class="hidden md:flex items-center space-x-9">
+                    <a href="#trang-chu" class="text-xs uppercase tracking-[0.15em] font-medium text-slate-300 hover:text-champagne-400 transition-colors">Khởi Nguyên</a>
+                    <a href="#chuyen-de" class="text-xs uppercase tracking-[0.15em] font-medium text-slate-300 hover:text-champagne-400 transition-colors">Biên Niên Khoa Học</a>
+                    <a href="#thu-vien-video" class="text-xs uppercase tracking-[0.15em] font-medium text-slate-300 hover:text-champagne-400 transition-colors">Tư Liệu Thị Giác</a>
+                    <a href="#luu-tru-nguon" class="text-xs uppercase tracking-[0.15em] font-medium text-slate-300 hover:text-champagne-400 transition-colors">Đài Quan Sát</a>
+                </nav>
+
+                <!-- Nút Khám Phá & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#chuyen-de" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-champagne-400/10 text-champagne-300 border border-champagne-400/40 hover:bg-champagne-400 hover:text-cosmic-950 transition-all">
+                        <span>Đọc Tạp Chí</span>
+                        <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl bg-cosmic-900/90 text-champagne-400 border border-champagne-400/25">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cosmic-950/95 backdrop-blur-xl border-b border-champagne-400/20 px-4 pt-3 pb-6 space-y-2">
+            <a href="#trang-chu" class="block px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-champagne-400/10 hover:text-champagne-400">Khởi Nguyên</a>
+            <a href="#chuyen-de" class="block px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-champagne-400/10 hover:text-champagne-400">Biên Niên Khoa Học</a>
+            <a href="#thu-vien-video" class="block px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-champagne-400/10 hover:text-champagne-400">Tư Liệu Thị Giác</a>
+            <a href="#luu-tru-nguon" class="block px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-champagne-400/10 hover:text-champagne-400">Đài Quan Sát & Nguồn</a>
+        </div>
+    </header>
+
+    <!-- Nội Dung Chính -->
+    <main class="relative z-10">
+
+        <!-- 1. HERO SECTION: PHONG CÁCH TẠP CHÍ KHOA HỌC CAO CẤP -->
+        <section id="trang-chu" class="pt-32 pb-20 sm:pt-44 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                <!-- Cột Nội Dung Mở Đầu -->
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-champagne-400/10 border border-champagne-400/30 text-champagne-300 text-xs tracking-[0.18em] uppercase font-medium">
+                        <i class="fa-solid fa-sparkles text-[10px] text-champagne-400"></i>
+                        <span>Ấn Phẩm Vật Lý Thiên Văn & Vũ Trụ Học</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-semibold text-white leading-[1.08] tracking-tight">
+                        Giải Mã Bản Giao Hưởng Của <span class="text-gold-gradient italic font-bold">Không – Thời Gian</span> Và Vật Chất
+                    </h1>
+                    
+                    <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
+                        Chào mừng đến với <strong class="text-white font-medium">ASTRALIS — Biên Niên Sử Vũ Trụ</strong>. Nơi những dữ liệu thực nghiệm tinh hoa từ <span class="text-champagne-300">NASA, ESA, LIGO và CERN</span> được chắt lọc thành những trang khảo cứu mạch lạc, chuẩn xác và đầy chất thơ về cội nguồn vạn vật.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#chuyen-de" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-champagne-300 via-champagne-400 to-champagne-500 text-cosmic-950 font-bold text-xs uppercase tracking-[0.15em] shadow-lg shadow-champagne-400/20 hover:brightness-105 transition-all flex items-center gap-2.5">
+                            <span>Khám Phá Biên Niên Sử</span>
+                            <i class="fa-solid fa-arrow-down-long"></i>
+                        </a>
+                        <a href="#thu-vien-video" class="px-7 py-3.5 rounded-full editorial-card text-champagne-300 font-semibold text-xs uppercase tracking-[0.15em] hover:text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-play text-champagne-400"></i>
+                            <span>Phim Tư Liệu Vũ Trụ</span>
+                        </a>
+                    </div>
+
+                    <!-- Hằng số vũ trụ tinh tế -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-champagne-400/15 max-w-xl">
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-white">13.8 <span class="text-champagne-400 text-lg font-normal italic">tỷ năm</span></div>
+                            <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-1">Tuổi của Vũ trụ quan sát</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-white">299,792 <span class="text-nebula-400 text-base font-normal italic">km/s</span></div>
+                            <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-1">Giới hạn tốc độ ánh sáng</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-white">2 Nghìn Tỷ</div>
+                            <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-1">Thiên hà ước tính</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Khung Ảnh Nghệ Thuật Thiên Văn -->
+                <div class="lg:col-span-5">
+                    <div class="editorial-card rounded-[28px] p-3.5 relative group">
+                        <div class="relative rounded-[20px] overflow-hidden aspect-[4/5] sm:aspect-[4/4]">
+                            <img 
+                                src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85" 
+                                alt="Tinh vân Carina sâu thẳm trong vũ trụ" 
+                                onerror="this.src='https://placehold.co/800x900/090d1a/e2c07d?text=ASTRALIS+COSMOS'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-cosmic-950 via-cosmic-950/20 to-transparent opacity-90"></div>
+                            
+                            <!-- Nhãn chú thích chuẩn tạp chí -->
+                            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cosmic-950/75 backdrop-blur-md border border-champagne-400/30 text-[10px] tracking-[0.18em] uppercase text-champagne-300 font-semibold">
+                                Kính Viễn Vọng JWST
+                            </div>
+
+                            <div class="absolute bottom-5 left-5 right-5 editorial-card rounded-2xl p-4 border-champagne-400/25">
+                                <div class="flex items-center justify-between text-[11px] text-champagne-400 uppercase tracking-widest font-semibold mb-1.5">
+                                    <span><i class="fa-solid fa-star-of-life mr-1.5"></i> Vườn Ươm Sao Cổ Đại</span>
+                                    <span>NGC 3324</span>
+                                </div>
+                                <p class="text-slate-200 text-xs sm:text-sm leading-relaxed font-light">
+                                    Những vách núi bụi khí vũ trụ cao tới 7 năm ánh sáng, nơi bức xạ tử ngoại khắc tạc nên những thế hệ ngôi sao sơ khai.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="hairline-divider max-w-5xl mx-auto"></div>
+
+        <!-- 2. BIÊN NIÊN KHOA HỌC: 6 CHUYÊN ĐỀ CHUYÊN SÂU -->
+        <section id="chuyen-de" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <!-- Header khu vực bài viết -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <span class="text-xs font-semibold tracking-[0.25em] text-champagne-400 uppercase">Hồ Sơ Nghiên Cứu Chuyên Sâu</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white">Biên Niên Sử Khám Phá</h2>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-2xl font-light">
+                        Mỗi chuyên đề được trình bày súc tích, kèm thông số vật lý kiểm chứng và đường dẫn trực tiếp tới công bố gốc của các cơ quan vũ trụ.
+                    </p>
+                </div>
+
+                <!-- Thanh tìm kiếm nhanh -->
+                <div class="relative w-full lg:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-champagne-400/70 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Tìm hố đen, Webb, sóng hấp dẫn..." 
+                        class="w-full pl-11 pr-4 py-3 rounded-full bg-cosmic-900/90 border border-champagne-400/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne-400 transition-colors"
+                    >
+                </div>
+            </div>
+
+            <!-- Thanh lọc chuyên mục -->
+            <div id="category-filters" class="flex flex-wrap items-center gap-3 mb-12">
+                <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-champagne-400 text-cosmic-950 transition-all">
+                    Tất Cả Chuyên Đề (6)
+                </button>
+                <button data-category="relativity" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase editorial-card text-slate-300 hover:text-champagne-300 transition-all">
+                    Hố Đen & Tương Đối Rộng
+                </button>
+                <button data-category="cosmology" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase editorial-card text-slate-300 hover:text-champagne-300 transition-all">
+                    Vũ Trụ Học & Vật Chất Tối
+                </button>
+                <button data-category="exoplanets" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase editorial-card text-slate-300 hover:text-champagne-300 transition-all">
+                    Ngoại Hành Tinh & Tiến Hóa Sao
+                </button>
+            </div>
+
+            <!-- Lưới hiển thị 6 bài viết -->
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Render bằng JavaScript -->
+            </div>
+
+            <!-- Trạng thái không tìm thấy kết quả -->
+            <div id="no-results" class="hidden text-center py-16 editorial-card rounded-3xl">
+                <i class="fa-solid fa-telescope text-4xl text-champagne-400/50 mb-4"></i>
+                <p class="font-serif text-2xl text-white mb-2">Không tìm thấy hồ sơ phù hợp</p>
+                <p class="text-slate-400 text-sm mb-5">Hãy thử tìm kiếm với từ khóa khác hoặc khôi phục danh sách toàn bộ chuyên đề.</p>
+                <button id="reset-search" class="px-6 py-2.5 rounded-full bg-champagne-400/15 text-champagne-300 border border-champagne-400/30 text-xs font-semibold uppercase tracking-wider hover:bg-champagne-400 hover:text-cosmic-950 transition-all">
+                    Hiển Thị Toàn Bộ Chuyên Đề
+                </button>
+            </div>
+        </section>
+
+        <div class="hairline-divider max-w-5xl mx-auto"></div>
+
+        <!-- 3. THƯ VIỆN VIDEO TƯ LIỆU ĐA DẠNG -->
+        <section id="thu-vien-video" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="space-y-3">
+                    <span class="text-xs font-semibold tracking-[0.25em] text-nebula-400 uppercase">Phòng Chiếu Thiên Văn</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white">Tư Liệu Thị Giác & Mô Phỏng</h2>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-2xl font-light">
+                        Trải nghiệm những thước phim quan sát trực tiếp từ NASA và các mô phỏng vật lý chuẩn xác giúp hình dung trực quan những kỳ quan vượt ngoài tầm mắt thường.
+                    </p>
+                </div>
+
+                <!-- Bộ lọc chủ đề video -->
+                <div id="video-filters" class="flex flex-wrap items-center gap-2">
+                    <button data-vcat="all" class="vfilter-btn px-4 py-2 rounded-full text-xs font-semibold bg-nebula-400 text-cosmic-950 transition-all">
+                        Tất cả (4)
+                    </button>
+                    <button data-vcat="observation" class="vfilter-btn px-4 py-2 rounded-full text-xs font-semibold editorial-card text-slate-300 hover:text-white transition-all">
+                        Quan Sát Thực Tế
+                    </button>
+                    <button data-vcat="simulation" class="vfilter-btn px-4 py-2 rounded-full text-xs font-semibold editorial-card text-slate-300 hover:text-white transition-all">
+                        Mô Phỏng Vật Lý
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trình phát Video tương tác -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Màn hình chiếu chính (8 cột) -->
+                <div class="lg:col-span-8 editorial-card rounded-[28px] p-4 sm:p-6 space-y-5">
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-cosmic-950 border border-champagne-400/20 shadow-2xl">
+                        <iframe 
+                            id="main-video-iframe"
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/1C_zuHf6lP4?rel=0" 
+                            title="Trình phát tư liệu thiên văn ASTRALIS"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <!-- Thông tin chi tiết tư liệu đang chiếu -->
+                    <div class="space-y-3 pt-1">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <span id="video-badge" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-champagne-400/15 text-champagne-300 border border-champagne-400/30">
+                                NASA Goddard • Quan Sát Hồng Ngoại
+                            </span>
+                            <a id="video-source-link" href="https://webbtelescope.org/" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-nebula-400 hover:text-champagne-300 flex items-center gap-1.5 transition-colors">
+                                <span>Truy cập hồ sơ gốc tại NASA</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <h3 id="video-title" class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                            Những Hình Ảnh Vũ Trụ Sâu Thẳm Đầu Tiên Từ Kính Viễn Vọng James Webb
+                        </h3>
+                        <p id="video-desc" class="text-slate-300 text-sm leading-relaxed font-light">
+                            Phân tích dữ liệu quang phổ và hình ảnh hồng ngoại độ phân giải siêu cao từ kính thiên văn JWST, hé lộ các thiên hà cổ đại hình thành chỉ vài trăm triệu năm sau Vụ Nổ Lớn (Big Bang).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Danh sách tư liệu bên phải (4 cột) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center justify-between px-1">
+                        <h4 class="font-serif text-xl font-semibold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-film text-champagne-400 text-sm"></i>
+                            <span>Danh Mục Tư Liệu</span>
+                        </h4>
+                        <span id="video-count-label" class="text-xs text-slate-400">4 thước phim</span>
+                    </div>
+
+                    <div id="video-playlist" class="space-y-3.5">
+                        <!-- Render danh sách video bằng JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HỆ THỐNG ĐÀI QUAN SÁT & NGUỒN DỮ LIỆU XÁC THỰC -->
+        <section id="luu-tru-nguon" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="editorial-card rounded-[32px] p-8 sm:p-12 border border-champagne-400/20">
+                <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                    <span class="text-xs font-semibold tracking-[0.25em] text-champagne-400 uppercase">Chuẩn Mực Học Thuật</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Hệ Thống Nguồn Dữ Liệu Tham Chiếu</h2>
+                    <p class="text-slate-400 text-sm font-light">
+                        Mọi bài viết và số liệu tại ASTRALIS đều được đối chiếu minh bạch với kho lưu trữ nghiên cứu của các cơ quan hàng không vũ trụ hàng đầu thế giới.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-cosmic-950/70 border border-white/10 hover:border-champagne-400/50 transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-serif font-bold text-xl text-white group-hover:text-champagne-400 transition-colors">NASA</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-champagne-400"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed font-light">Cơ quan Hàng không và Vũ trụ Hoa Kỳ — Dữ liệu kính viễn vọng James Webb, Hubble và các sứ mệnh thám hiểm hành tinh.</p>
+                    </a>
+
+                    <a href="https://www.esa.int/" target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-cosmic-950/70 border border-white/10 hover:border-champagne-400/50 transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-serif font-bold text-xl text-white group-hover:text-champagne-400 transition-colors">ESA</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-champagne-400"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed font-light">Cơ quan Vũ trụ Châu Âu — Sứ mệnh lập bản đồ thiên hà Gaia và kính thiên văn Euclid khảo sát vũ trụ tối.</p>
+                    </a>
+
+                    <a href="https://eventhorizontelescope.org/" target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-cosmic-950/70 border border-white/10 hover:border-champagne-400/50 transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-serif font-bold text-xl text-white group-hover:text-champagne-400 transition-colors">EHT</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-champagne-400"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed font-light">Mạng lưới Kính thiên văn Chân trời Sự kiện — Công bố hình ảnh trực tiếp đầu tiên về bóng của hố đen siêu khối lượng.</p>
+                    </a>
+
+                    <a href="https://www.ligo.caltech.edu/" target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-cosmic-950/70 border border-white/10 hover:border-champagne-400/50 transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-serif font-bold text-xl text-white group-hover:text-champagne-400 transition-colors">LIGO & CERN</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-champagne-400"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed font-light">Đài quan sát sóng hấp dẫn LIGO và Tổ chức Nghiên cứu Hạt nhân Châu Âu CERN về vật lý sơ khai.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Chân Trang Tạp Chí -->
+    <footer class="relative z-10 border-t border-champagne-400/15 bg-cosmic-950/95 py-12 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-compass text-champagne-400"></i>
+                <span class="font-serif font-bold text-lg tracking-[0.2em] text-white">ASTRALIS</span>
+                <span class="text-slate-500 text-xs">| Biên Niên Sử Vũ Trụ</span>
+            </div>
+            <p class="text-xs text-slate-400 text-center sm:text-right font-light">
+                Ấn phẩm phổ biến tri thức thiên văn học chuẩn xác. Nguồn dữ liệu từ NASA, ESA, EHT, LIGO & CERN.
+            </p>
+        </div>
+    </footer>
+
+    <!-- MODAL ĐỌC BÀI VIẾT CHI TIẾT (Thiết kế chuẩn tạp chí, thoáng mắt, đầy đủ thông số & nguồn) -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-cosmic-950/90 backdrop-blur-lg">
+        <div class="editorial-card bg-cosmic-900/95 border border-champagne-400/30 rounded-[28px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+            <!-- Nút đóng Modal -->
+            <button id="close-modal-btn" aria-label="Đóng bài viết" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-cosmic-950/85 border border-champagne-400/30 text-champagne-300 hover:bg-champagne-400 hover:text-cosmic-950 flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Ảnh bìa bài viết trong Modal -->
+            <div class="relative h-64 sm:h-80 w-full overflow-hidden">
+                <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-cosmic-900 via-cosmic-900/40 to-transparent"></div>
+                <div class="absolute bottom-4 left-6 right-6">
+                    <span id="modal-category" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-widest bg-champagne-400 text-cosmic-950"></span>
+                    <p id="modal-caption" class="text-[11px] text-slate-300 mt-2 italic"></p>
+                </div>
+            </div>
+
+            <!-- Nội dung chi tiết bài viết -->
+            <div class="p-6 sm:p-10 space-y-6">
+                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-400">
+                    <span><i class="fa-regular fa-clock text-champagne-400 mr-1.5"></i><span id="modal-readtime"></span></span>
+                    <span>•</span>
+                    <span><i class="fa-solid fa-building-columns text-champagne-400 mr-1.5"></i>Nguồn: <strong id="modal-source-name" class="text-slate-200"></strong></span>
+                </div>
+
+                <h2 id="modal-title" class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight"></h2>
+
+                <!-- Hộp tóm tắt khoa học -->
+                <div class="p-5 rounded-2xl bg-champagne-400/5 border-l-2 border-champagne-400">
+                    <div class="text-[11px] uppercase tracking-[0.2em] text-champagne-400 font-semibold mb-1.5">Tóm Tắt Khoa Học</div>
+                    <p id="modal-summary" class="text-slate-200 text-sm sm:text-base leading-relaxed italic"></p>
+                </div>
+
+                <!-- Thông số vật lý nổi bật -->
+                <div id="modal-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Render động bằng JS -->
+                </div>
+
+                <!-- Nội dung phân tích chuyên sâu -->
+                <div id="modal-body" class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+                    <!-- Render các đoạn văn bằng JS -->
+                </div>
+
+                <!-- Khung dẫn nguồn xác thực gốc -->
+                <div class="pt-6 border-t border-champagne-400/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="text-[11px] uppercase tracking-widest text-slate-400">Tài Liệu Tham Chiếu Gốc</div>
+                        <div id="modal-citation" class="text-xs text-slate-300 mt-0.5"></div>
+                    </div>
+                    <a id="modal-source-url" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-champagne-400 text-cosmic-950 font-bold text-xs uppercase tracking-wider hover:bg-champagne-300 transition-all shrink-0">
+                        <span>Xem Công Bố Gốc</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Tương Tác & Dữ Liệu Khoa Học -->
+    <script>
+        // 1. CƠ SỞ DỮ LIỆU 6 BÀI VIẾT KHOA HỌC CHUẨN XÁC
+        const articlesData = [
+            {
+                id: 1,
+                category: 'relativity',
+                categoryLabel: 'Hố Đen & Tương Đối Rộng',
+                title: 'Hố Đen Siêu Khối Lượng & Ranh Giới Chân Trời Sự Kiện',
+                readTime: '6 phút đọc',
+                image: 'https://images.unsplash.com/photo-1462332420958-a05d1e002413?auto=format&fit=crop&w=1000&q=85',
+                caption: 'Mô phỏng đĩa bồi tụ khí nóng phát sáng bao quanh chân trời sự kiện của hố đen siêu khối lượng.',
+                summary: 'Chân trời sự kiện là ranh giới không – thời gian mà tại đó vận tốc thoát vượt quá vận tốc ánh sáng. Mọi vật chất và bức xạ vượt qua ngưỡng này đều bị giam giữ vĩnh viễn.',
+                metrics: [
+                    { label: 'Khối lượng M87*', value: '6.5 Tỷ Mặt Trời' },
+                    { label: 'Bán kính Schwarzschild', value: '~19 Tỷ km' },
+                    { label: 'Tần số quan sát EHT', value: '230 GHz (1.3 mm)' }
+                ],
+                paragraphs: [
+                    'Theo Thuyết Tương Đối Rộng của Albert Einstein công bố năm 1915, một khối lượng đủ lớn nén trong một thể tích cực nhỏ sẽ làm độ cong của không – thời gian tiến tới vô hạn. Ranh giới bao quanh điểm kỳ dị này được gọi là Chân trời sự kiện (Event Horizon).',
+                    'Năm 2019 và 2022, mạng lưới Kính thiên văn Chân trời Sự kiện (EHT) sử dụng kỹ thuật giao thoa đường cơ sở rất dài (VLBI) nối liền các đài thiên văn trên khắp Trái Đất đã ghi lại hình ảnh trực tiếp đầu tiên về bóng của hố đen M87* và Sagittarius A* tại trung tâm Dải Ngân Hà.',
+                    'Vòng sáng rực rỡ bao quanh vùng tối trung tâm chính là đĩa bồi tụ gồm plasma siêu nóng chuyển động với tốc độ tiệm cận ánh sáng, bị bẻ cong đường đi do hiệu ứng thấu kính hấp dẫn cực mạnh.'
+                ],
+                sourceName: 'Event Horizon Telescope (EHT) & NASA',
+                citation: 'First M87 Event Horizon Telescope Results, The Astrophysical Journal Letters (2019)',
+                sourceUrl: 'https://eventhorizontelescope.org/'
+            },
+            {
+                id: 2,
+                category: 'cosmology',
+                categoryLabel: 'Vũ Trụ Học & Vật Chất Tối',
+                title: 'Kính Viễn Vọng James Webb & Bình Minh Của Vũ Trụ',
+                readTime: '5 phút đọc',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85',
+                caption: 'Quan sát trường sâu hồng ngoại giúp nhìn ngược dòng thời gian về thuở sơ khai của các thiên hà.',
+                summary: 'Hoạt động tại điểm Lagrange L2 cách Trái Đất 1,5 triệu km, JWST sử dụng gương chính mạ vàng đường kính 6,5m để thu nhận ánh sáng hồng ngoại từ những thiên hà đầu tiên.',
+                metrics: [
+                    { label: 'Đường kính gương', value: '6.5 Mét (18 mảnh)' },
+                    { label: 'Vị trí quỹ đạo', value: 'Điểm Lagrange L2' },
+                    { label: 'Dải phổ quan sát', value: '0.6 – 28.5 Micromet' }
+                ],
+                paragraphs: [
+                    'Do sự giãn nở không ngừng của vũ trụ, ánh sáng phát ra từ các thiên hà sơ khai cách đây hơn 13 tỷ năm bị kéo giãn bước sóng sang vùng hồng ngoại (hiện tượng dịch chuyển đỏ vũ trụ học). Kính viễn vọng không gian Hubble chủ yếu quan sát ánh sáng khả kiến nên không thể xuyên qua lớp bụi dày đặc này.',
+                    'Kính viễn vọng James Webb (JWST) của NASA/ESA/CSA được thiết kế chuyên biệt cho thiên văn học hồng ngoại với tấm chắn nắng 5 lớp giữ nhiệt độ thiết bị dưới -223°C (50 Kelvin).',
+                    'Nhờ độ nhạy vượt trội, JWST đã phát hiện hàng loạt thiên hà cổ đại như JADES-GS-z14-0 tồn tại chỉ 290 triệu năm sau Vụ Nổ Lớn, buộc các nhà vật lý thiên văn phải hiệu chỉnh lại mô hình hình thành cấu trúc vũ trụ sơ khai.'
+                ],
+                sourceName: 'NASA Webb Space Telescope',
+                citation: 'NASA / ESA / CSA James Webb Space Telescope Science Releases',
+                sourceUrl: 'https://webbtelescope.org/'
+            },
+            {
+                id: 3,
+                category: 'relativity',
+                categoryLabel: 'Hố Đen & Tương Đối Rộng',
+                title: 'Sóng Hấp Dẫn: Lắng Nghe Những Gợn Sóng Không – Thời Gian',
+                readTime: '6 phút đọc',
+                image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=85',
+                caption: 'Sự va chạm của các thiên thể siêu đặc tạo ra dao động lan truyền với vận tốc ánh sáng trong cấu trúc không – thời gian.',
+                summary: 'Được dự đoán từ năm 1916 nhưng phải đúng 100 năm sau mới được đài quan sát LIGO phát hiện trực tiếp, sóng hấp dẫn mở ra kỷ nguyên thiên văn học đa thông điệp.',
+                metrics: [
+                    { label: 'Sự kiện đầu tiên', value: 'GW150914 (2015)' },
+                    { label: 'Độ nhạy đo lường', value: '1/10,000 kích thước proton' },
+                    { label: 'Chiều dài cánh tay LIGO', value: '4 Kilomet' }
+                ],
+                paragraphs: [
+                    'Khi hai vật thể có khối lượng cực lớn như hai hố đen hoặc hai sao neutron quay quanh nhau và hợp nhất, chúng làm biến dạng cấu trúc không – thời gian xung quanh, tạo ra các gợn sóng lan tỏa khắp vũ trụ gọi là sóng hấp dẫn.',
+                    'Để phát hiện biến dạng nhỏ hơn một phần mười nghìn đường kính của một hạt proton, đài quan sát LIGO sử dụng hệ thống giao thoa kế laser hình chữ L dài 4 km tại Hanford và Livingston (Hoa Kỳ).',
+                    'Sự kiện GW170817 — vụ va chạm giữa hai sao neutron được ghi nhận đồng thời qua cả sóng hấp dẫn lẫn sóng điện từ — đã chứng minh rằng các nguyên tố nặng như vàng và bạch kim trong vũ trụ được tổng hợp từ chính những vụ nổ kilonova này.'
+                ],
+                sourceName: 'LIGO Caltech & Virgo Collaboration',
+                citation: 'Observation of Gravitational Waves from a Binary Black Hole Merger, Physical Review Letters',
+                sourceUrl: 'https://www.ligo.caltech.edu/'
+            },
+            {
+                id: 4,
+                category: 'cosmology',
+                categoryLabel: 'Vũ Trụ Học & Vật Chất Tối',
+                title: 'Vật Chất Tối & Năng Lượng Tối: 95% Bí Ẩn Của Vũ Trụ',
+                readTime: '7 phút đọc',
+                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1000&q=85',
+                caption: 'Mạng lưới vũ trụ (Cosmic Web) được định hình bởi khung xương vô hình của vật chất tối.',
+                summary: 'Toàn bộ các ngôi sao, hành tinh và nguyên tử mà con người biết đến chỉ chiếm khoảng 5% tổng mật độ năng lượng của vũ trụ; 95% còn lại thuộc về thế giới tối.',
+                metrics: [
+                    { label: 'Vật chất thông thường', value: '~4.9%' },
+                    { label: 'Vật chất tối (Dark Matter)', value: '~26.8%' },
+                    { label: 'Năng lượng tối (Dark Energy)', value: '~68.3%' }
+                ],
+                paragraphs: [
+                    'Vào thập niên 1970, nhà thiên văn học Vera Rubin phát hiện các ngôi sao ở rìa ngoài các thiên hà xoắn ốc chuyển động nhanh ngang ngửa các ngôi sao ở gần tâm. Theo định luật hấp dẫn Newton, các thiên hà này lẽ ra phải bị xé toạc nếu không có một lượng khối lượng vô hình khổng lồ giữ chúng lại — đó chính là Vật chất tối.',
+                    'Vật chất tối không phát xạ, không hấp thụ hay phản xạ ánh sáng, nhưng để lại dấu ấn rõ nét thông qua hiệu ứng thấu kính hấp dẫn làm bẻ cong ánh sáng từ các thiên hà phía sau.',
+                    'Trong khi đó, Năng lượng tối là một dạng năng lượng nội tại của chính không gian chân không, đóng vai trò như một lực đẩy phản hấp dẫn khiến vũ trụ giãn nở ngày càng tăng tốc.'
+                ],
+                sourceName: 'ESA Euclid Mission & CERN',
+                citation: 'Planck 2018 Results: Cosmological Parameters & ESA Euclid Dark Universe Exploration',
+                sourceUrl: 'https://www.esa.int/Science_Exploration/Space_Science/Euclid'
+            },
+            {
+                id: 5,
+                category: 'exoplanets',
+                categoryLabel: 'Ngoại Hành Tinh & Tiến Hóa Sao',
+                title: 'Ngoại Hành Tinh Vùng Ở Được & Dấu Ấn Sinh Học Khí Quyển',
+                readTime: '5 phút đọc',
+                image: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1000&q=85',
+                caption: 'Phân tích quang phổ truyền qua giúp xác định thành phần khí quyển của các hành tinh cách xa hàng chục năm ánh sáng.',
+                summary: 'Hơn 5.600 hành tinh quay quanh các ngôi sao khác đã được xác nhận. Các nhà khoa học đang săn tìm các khí dấu ấn sinh học như oxy, metan và hơi nước.',
+                metrics: [
+                    { label: 'Số ngoại hành tinh xác nhận', value: '5,600+ Hành tinh' },
+                    { label: 'Hệ sao tiêu biểu', value: 'TRAPPIST-1 (7 hành tinh)' },
+                    { label: 'Phương pháp chính', value: 'Quá cảnh (Transit)' }
+                ],
+                paragraphs: [
+                    'Vùng ở được (Habitable Zone — hay vùng Goldilocks) là khoảng cách quỹ đạo quanh một ngôi sao mà tại đó nhiệt độ bề mặt hành tinh cho phép nước tồn tại ở trạng thái lỏng — dung môi thiết yếu cho mọi phản ứng sinh hóa.',
+                    'Hệ sao lùn đỏ TRAPPIST-1 cách Trái Đất 40 năm ánh sáng sở hữu tới 7 hành tinh đất đá có kích thước tương đương Trái Đất, trong đó 3 hành tinh nằm trọn trong vùng ở được.',
+                    'Bằng kỹ thuật quang phổ truyền qua (Transmission Spectroscopy), khi ngoại hành tinh đi ngang qua mặt đĩa ngôi sao mẹ, một phần ánh sáng sao xuyên qua khí quyển hành tinh, để lại các vạch hấp thụ đặc trưng cho phép phát hiện H2O, CO2 và CH4.'
+                ],
+                sourceName: 'NASA Exoplanet Exploration',
+                citation: 'NASA Exoplanet Archive & JWST Transmission Spectroscopy Observations',
+                sourceUrl: 'https://science.nasa.gov/exoplanets/'
+            },
+            {
+                id: 6,
+                category: 'exoplanets',
+                categoryLabel: 'Ngoại Hành Tinh & Tiến Hóa Sao',
+                title: 'Vòng Đời Của Các Vì Sao: Từ Tinh Vân Đến Siêu Tân Tinh',
+                readTime: '6 phút đọc',
+                image: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=1000&q=85',
+                caption: 'Tàn tích siêu tân tinh phát tán các nguyên tố nặng kiến tạo nên thế hệ hành tinh và sự sống mới.',
+                summary: 'Khối lượng ban đầu quyết định toàn bộ số phận của một ngôi sao: sao nhỏ tàn lụi êm đềm thành sao lùn trắng, trong khi sao khổng lồ kết thúc bằng vụ nổ siêu tân tinh rực rỡ.',
+                metrics: [
+                    { label: 'Giới hạn Chandrasekhar', value: '1.44 Khối lượng Mặt Trời' },
+                    { label: 'Nhiệt độ lõi tổng hợp H', value: '> 10 Triệu Kelvin' },
+                    { label: 'Mật độ sao Neutron', value: '~400 Triệu tấn / cm³' }
+                ],
+                paragraphs: [
+                    'Mọi ngôi sao đều khởi sinh từ sự suy sụp hấp dẫn của các đám mây phân tử khí hydro và bụi lạnh giá. Khi nhiệt độ lõi vượt ngưỡng 10 triệu Kelvin, phản ứng nhiệt hạch tổng hợp hydro thành heli bùng phát, thiết lập trạng thái cân bằng thủy tĩnh.',
+                    'Những ngôi sao có khối lượng trung bình như Mặt Trời sẽ phình to thành Sao Khổng Lồ Đỏ sau khoảng 10 tỷ năm, trút bỏ lớp vỏ ngoài tạo thành tinh vân hành tinh tuyệt đẹp và để lại lõi đặc gọi là Sao Lùn Trắng.',
+                    'Ngược lại, các ngôi sao nặng gấp trên 8 lần Mặt Trời sẽ tổng hợp các nguyên tố cho đến tận sắt, sau đó sụp đổ chỉ trong vài mili-giây và bùng nổ thành Siêu Tân Tinh (Supernova), để lại Sao Neutron hoặc Hố đen.'
+                ],
+                sourceName: 'NASA Astrophysics & Chandra X-ray',
+                citation: 'Stellar Evolution & Supernova Remnants — NASA Chandra X-ray Observatory',
+                sourceUrl: 'https://chandra.si.edu/xray_sources/supernovas.html'
+            }
+        ];
+
+        // 2. CƠ SỞ DỮ LIỆU 4 VIDEO TƯ LIỆU ĐA DẠNG
+        const videosData = [
+            {
+                id: 'v1',
+                vcat: 'observation',
+                embedId: '1C_zuHf6lP4',
+                badge: 'NASA Goddard • Quan Sát Hồng Ngoại',
+                duration: '04:32',
+                title: 'Những Hình Ảnh Vũ Trụ Sâu Thẳm Đầu Tiên Từ Kính Viễn Vọng James Webb',
+                desc: 'Phân tích dữ liệu quang phổ và hình ảnh hồng ngoại độ phân giải siêu cao từ kính thiên văn JWST, hé lộ các thiên hà cổ đại hình thành chỉ vài trăm triệu năm sau Vụ Nổ Lớn (Big Bang).',
+                sourceUrl: 'https://webbtelescope.org/'
+            },
+            {
+                id: 'v2',
+                vcat: 'simulation',
+                embedId: 'S6qw5_fbW2E',
+                badge: 'NASA Goddard • Mô Phỏng Tương Đối Rộng',
+                duration: '03:58',
+                title: 'Mô Phỏng Siêu Máy Tính: Rơi Vào Chân Trời Sự Kiện Của Hố Đen',
+                desc: 'Trực quan hóa vật lý chuẩn xác từ siêu máy tính NASA Discover về hiện tượng bẻ cong ánh sáng, giãn nở thời gian và vòng photon khi tiến sát một hố đen khối lượng gấp 4,3 triệu lần Mặt Trời.',
+                sourceUrl: 'https://svs.gsfc.nasa.gov/'
+            },
+            {
+                id: 'v3',
+                vcat: 'observation',
+                embedId: 'libKVRa01L8',
+                badge: 'Hệ Mặt Trời • Khoa Học Hành Tinh',
+                duration: '04:10',
+                title: 'Toàn Cảnh Cấu Trúc Hệ Mặt Trời & Các Hành Tinh Đất Đá – Khí Khổng Lồ',
+                desc: 'Khảo sát quỹ đạo, cấu trúc địa chất và bầu khí quyển đặc trưng của 8 hành tinh quay quanh Mặt Trời cùng vành đai tiểu hành tinh và đám mây Oort.',
+                sourceUrl: 'https://science.nasa.gov/solar-system/'
+            },
+            {
+                id: 'v4',
+                vcat: 'simulation',
+                embedId: 'wNDGgL73ihY',
+                badge: 'Vũ Trụ Học • Lịch Sử Thời Gian',
+                duration: '05:45',
+                title: 'Từ Vụ Nổ Lớn (Big Bang) Đến Sự Hình Thành Các Thiên Hà Đầu Tiên',
+                desc: 'Tái hiện dòng chảy 13,8 tỷ năm tiến hóa của vũ trụ: từ kỷ nguyên lạm phát lượng tử, bức xạ nền vi sóng vũ trụ (CMB) cho tới sự ra đời của các vì sao.',
+                sourceUrl: 'https://home.cern/science/physics/early-universe'
+            }
+        ];
+
+        // 3. HIỆU ỨNG BẦU TRỜI SAO CHUYỂN ĐỘNG MƯỢT MÀ
+        function initStarfield() {
+            const canvas = document.getElementById('starfield');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            const numStars = 140;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createStars() {
+                stars = [];
+                for (let i = 0; i < numStars; i++) {
+                    const isGold = Math.random() > 0.78;
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 1.4 + 0.3,
+                        alpha: Math.random() * 0.7 + 0.2,
+                        speed: Math.random() * 0.12 + 0.02,
+                        twinkleSpeed: Math.random() * 0.015 + 0.005,
+                        color: isGold ? '226, 192, 125' : '226, 232, 240'
+                    });
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let s of stars) {
+                    s.alpha += s.twinkleSpeed;
+                    if (s.alpha > 0.9 || s.alpha < 0.15) {
+                        s.twinkleSpeed = -s.twinkleSpeed;
+                    }
+                    s.y -= s.speed;
+                    if (s.y < 0) {
+                        s.y = canvas.height;
+                        s.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                createStars();
+            });
+
+            resize();
+            createStars();
+            draw();
+        }
+
+        // 4. RENDER LƯỚI BÀI VIẾT KHOA HỌC
+        const articlesGrid = document.getElementById('articles-grid');
+        const noResults = document.getElementById('no-results');
+        const searchInput = document.getElementById('search-input');
+        let currentCategory = 'all';
+
+        function renderArticles() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            const filtered = articlesData.filter(art => {
+                const matchCat = currentCategory === 'all' || art.category === currentCategory;
+                const matchText = art.title.toLowerCase().includes(keyword) ||
+                                  art.summary.toLowerCase().includes(keyword) ||
+                                  art.categoryLabel.toLowerCase().includes(keyword);
+                return matchCat && matchText;
+            });
+
+            articlesGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                articlesGrid.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            articlesGrid.classList.remove('hidden');
+            noResults.classList.add('hidden');
+
+            filtered.forEach(article => {
+                const card = document.createElement('article');
+                card.className = 'editorial-card rounded-[24px] overflow-hidden flex flex-col justify-between group cursor-pointer';
+                card.onclick = () => openArticleModal(article);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img 
+                                src="${article.image}" 
+                                alt="${article.title}"
+                                onerror="this.src='https://placehold.co/800x500/090d1a/e2c07d?text=ASTRALIS'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-cosmic-900 via-transparent to-transparent opacity-85"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-cosmic-950/80 backdrop-blur-md border border-champagne-400/30 text-champagne-300">
+                                ${article.categoryLabel}
+                            </span>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                <span><i class="fa-regular fa-clock text-champagne-400 mr-1"></i> ${article.readTime}</span>
+                                <span class="text-champagne-400/90 font-medium">${article.sourceName.split('&')[0]}</span>
+                            </div>
+
+                            <h3 class="font-serif text-2xl font-semibold text-white group-hover:text-champagne-300 transition-colors leading-snug">
+                                ${article.title}
+                            </h3>
+
+                            <p class="text-slate-400 text-sm leading-relaxed line-clamp-3 font-light">
+                                ${article.summary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-3 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-champagne-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-2">
+                            Đọc Toàn Văn <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </span>
+                        <span class="text-[11px] text-slate-500">Có dẫn nguồn</span>
+                    </div>
+                `;
+                articlesGrid.appendChild(card);
+            });
+        }
+
+        // Lọc chuyên mục bài viết
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-champagne-400', 'text-cosmic-950');
+                    b.classList.add('editorial-card', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-champagne-400', 'text-cosmic-950');
+                btn.classList.remove('editorial-card', 'text-slate-300');
+
+                currentCategory = btn.dataset.category;
+                renderArticles();
+            });
+        });
+
+        searchInput.addEventListener('input', renderArticles);
+        document.getElementById('reset-search').addEventListener('click', () => {
+            searchInput.value = '';
+            currentCategory = 'all';
+            document.querySelector('.filter-btn[data-category="all"]').click();
+        });
+
+        // 5. MODAL ĐỌC BÀI CHI TIẾT
+        const modal = document.getElementById('article-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function openArticleModal(article) {
+            document.getElementById('modal-image').src = article.image;
+            document.getElementById('modal-image').alt = article.title;
+            document.getElementById('modal-category').textContent = article.categoryLabel;
+            document.getElementById('modal-caption').textContent = article.caption;
+            document.getElementById('modal-readtime').textContent = article.readTime;
+            document.getElementById('modal-source-name').textContent = article.sourceName;
+            document.getElementById('modal-title').textContent = article.title;
+            document.getElementById('modal-summary').textContent = article.summary;
+            document.getElementById('modal-citation').textContent = article.citation;
+            document.getElementById('modal-source-url').href = article.sourceUrl;
+
+            // Render thông số vật lý
+            const metricsContainer = document.getElementById('modal-metrics');
+            metricsContainer.innerHTML = article.metrics.map(m => `
+                <div class="p-3.5 rounded-xl bg-cosmic-950/80 border border-champagne-400/20">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">${m.label}</div>
+                    <div class="font-serif text-lg font-bold text-champagne-300 mt-0.5">${m.value}</div>
+                </div>
+            `).join('');
+
+            // Render các đoạn văn chi tiết
+            const bodyContainer = document.getElementById('modal-body');
+            bodyContainer.innerHTML = article.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeArticleModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeArticleModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeArticleModal();
+            }
+        });
+
+        // 6. THƯ VIỆN VIDEO TƯƠNG TÁC & BỘ LỌC
+        const videoPlaylist = document.getElementById('video-playlist');
+        const mainVideoIframe = document.getElementById('main-video-iframe');
+        const videoBadge = document.getElementById('video-badge');
+        const videoTitle = document.getElementById('video-title');
+        const videoDesc = document.getElementById('video-desc');
+        const videoSourceLink = document.getElementById('video-source-link');
+        const videoCountLabel = document.getElementById('video-count-label');
+
+        let activeVideoId = 'v1';
+        let currentVideoCat = 'all';
+
+        function selectVideo(video) {
+            activeVideoId = video.id;
+            mainVideoIframe.src = `https://www.youtube.com/embed/${video.embedId}?rel=0`;
+            videoBadge.textContent = video.badge;
+            videoTitle.textContent = video.title;
+            videoDesc.textContent = video.desc;
+            videoSourceLink.href = video.sourceUrl;
+            renderVideoPlaylist();
+        }
+
+        function renderVideoPlaylist() {
+            const filteredVideos = videosData.filter(v => currentVideoCat === 'all' || v.vcat === currentVideoCat);
+            videoCountLabel.textContent = `${filteredVideos.length} thước phim`;
+            videoPlaylist.innerHTML = '';
+
+            filteredVideos.forEach((vid, index) => {
+                const isActive = vid.id === activeVideoId;
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = `w-full text-left p-4 rounded-2xl transition-all flex items-start gap-3.5 ${
+                    isActive 
+                    ? 'bg-champagne-400/15 border border-champagne-400/60 shadow-lg shadow-champagne-400/5' 
+                    : 'editorial-card hover:border-champagne-400/35'
+                }`;
+                item.onclick = () => selectVideo(vid);
+
+                item.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-serif font-bold text-sm ${
+                        isActive ? 'bg-champagne-400 text-cosmic-950' : 'bg-cosmic-950 text-champagne-400 border border-champagne-400/25'
+                    }">
+                        ${isActive ? '<i class="fa-solid fa-volume-high"></i>' : `0${index + 1}`}
+                    </div>
+                    <div class="space-y-1 flex-1">
+                        <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400">
+                            <span class="${isActive ? 'text-champagne-300 font-semibold' : ''}">${vid.badge.split('•')[0]}</span>
+                            <span>${vid.duration}</span>
+                        </div>
+                        <h5 class="font-serif text-base font-semibold leading-snug ${isActive ? 'text-white' : 'text-slate-200'}">
+                            ${vid.title}
+                        </h5>
+                    </div>
+                `;
+                videoPlaylist.appendChild(item);
+            });
+        }
+
+        document.querySelectorAll('.vfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.vfilter-btn').forEach(b => {
+                    b.classList.remove('bg-nebula-400', 'text-cosmic-950');
+                    b.classList.add('editorial-card', 'text-slate-300');
+                });
+                btn.classList.add('bg-nebula-400', 'text-cosmic-950');
+                btn.classList.remove('editorial-card', 'text-slate-300');
+
+                currentVideoCat = btn.dataset.vcat;
+                const list = videosData.filter(v => currentVideoCat === 'all' || v.vcat === currentVideoCat);
+                if (list.length > 0 && !list.some(v => v.id === activeVideoId)) {
+                    selectVideo(list[0]);
+                } else {
+                    renderVideoPlaylist();
+                }
+            });
+        });
+
+        // 7. MENU MOBILE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // KHỞI CHẠY KHI TẢI TRANG
+        window.onload = function() {
+            initStarfield();
+            renderArticles();
+            renderVideoPlaylist();
+        };
+    </script>
+</body>
+</html>
